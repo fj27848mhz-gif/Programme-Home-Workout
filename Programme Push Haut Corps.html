@@ -117,6 +117,7 @@ header.top{
 .board-mini{margin-top:12px; display:flex; align-items:center; gap:10px; background:var(--card2); border-radius:12px; padding:10px 12px;}
 .board-mini svg{flex-shrink:0;}
 .board-mini .bt{font-size:11.5px; color:var(--text-soft); line-height:1.4;}
+.board-mini .bt b{color:var(--text);}
 .exo-actions{display:flex; gap:8px; margin-top:14px;}
 .btn{flex:1; padding:12px; border-radius:13px; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; gap:7px;}
 .btn-primary{background:var(--accent); color:#fff;}
@@ -218,14 +219,14 @@ nav.bottom button.active .ic{opacity:1;}
     <div class="li"><span class="dot" style="background:#FF4B26"></span>Pectoraux</div>
     <div class="li"><span class="dot" style="background:#4B9FFF"></span>Épaules</div>
     <div class="li"><span class="dot" style="background:#FFC94D"></span>Triceps</div>
-    <div class="li"><span class="dot" style="background:#39D98A"></span>Abdos / Gainage</div>
-    <div class="li"><span class="dot" style="background:#9B7BFF"></span>Dos (accessoire)</div>
+    <div class="li"><span class="dot" style="background:#9B7BFF"></span>Abdos / Gainage</div>
+    <div class="li"><span class="dot" style="background:#3DA35D"></span>Dos</div>
   </div>
 
   <div class="section-label">Pourquoi ce programme</div>
   <div class="rationale">
     Tu fais déjà escalade, course à pied et sparring — <b>zéro cardio ici</b>, ce programme est 100% renfo à la maison, pensé en complément.<br><br>
-    L'escalade développe déjà très fortement le <b>dos, les avant-bras, les biceps</b> en force de traction — ce programme ne duplique pas ce travail. Un léger accessoire dos à la bande (largeur/épaisseur) est inclus 2-3x/semaine pour l'aspect esthétique (le fameux V), sans surcharger ce que la grimpe construit déjà.<br><br>
+    L'escalade développe déjà très fortement le <b>dos, les avant-bras, les biceps</b> en force de traction — ce programme ne duplique pas ce travail. Un renegade row léger sur la board est inclus 2-3x/semaine pour l'aspect esthétique (le fameux V), sans surcharger ce que la grimpe construit déjà.<br><br>
     Le focus principal reste <b>pecs, épaules, triceps et abdos</b> — les muscles les plus visibles pour un physique sec et athlétique, et ceux que ta pratique actuelle ne cible pas directement.<br><br>
     Chaque muscle est travaillé sous un stimulus différent à chaque séance (angle, tempo, plage de répétitions) — sans charge additionnelle, c'est l'angle, le tempo, l'amplitude et le rapprochement de l'échec qui font progresser, pas le poids.<br><br>
     <b>RIR</b> = répétitions en réserve. RIR 1 = tu pourrais faire 1 rép de plus. RIR 2 = 2 de plus. Plus le chiffre est bas, plus tu vas proche de l'échec.
@@ -255,7 +256,7 @@ nav.bottom button.active .ic{opacity:1;}
 
 <!-- ================= PROGRESSION ================= -->
 <section class="screen" id="screen-progress">
-  <div class="section-label">Cette session</div>
+  <div class="section-label">Ta progression</div>
   <div class="pg-wrap">
     <div class="pg-card">
       <div id="pgDaysList"></div>
@@ -266,7 +267,7 @@ nav.bottom button.active .ic{opacity:1;}
     </div>
     <div class="section-label" style="padding-left:0;">Note</div>
     <div class="pg-card" style="font-size:12.5px; color:var(--text-soft); line-height:1.55;">
-      La progression n'est pas sauvegardée entre les visites (pas de stockage local) — coche tes séances au fil de la semaine sur papier ou dans tes rappels si tu veux garder une trace long terme.
+      Ta progression est sauvegardée automatiquement sur ce téléphone (stockage local du navigateur) — elle reste d'une visite à l'autre tant que tu ne vides pas les données de Safari pour ce site.
     </div>
   </div>
 </section>
@@ -310,13 +311,13 @@ nav.bottom button.active .ic{opacity:1;}
     </div>
     <div class="set-card">
       <h3>Logique du programme</h3>
-      Focus pecs / épaules / triceps / abdos — les muscles esthétiques que l'escalade, la course et le sparring ne ciblent pas directement. Un accessoire dos léger à la bande (largeur/épaisseur) complète sans dupliquer le travail de traction déjà fait en grimpe. Pas de cardio : tu en fais déjà suffisamment ailleurs.
+      Focus pecs / épaules / triceps / abdos — les muscles esthétiques que l'escalade, la course et le sparring ne ciblent pas directement. Un renegade row léger sur la board complète le dos sans dupliquer le travail de traction déjà fait en grimpe. Pas de cardio : tu en fais déjà suffisamment ailleurs.
     </div>
     <div class="set-card">
       <h3>Échelle d'intensité (RIR)</h3>
       RIR 0 = échec total. RIR 1 = 1 répétition en réserve. RIR 2 = 2 en réserve. La majorité des séries de ce programme se font en RIR 1-2 pour progresser sans matériel à charge additionnelle, en épargnant les articulations (poignets, coudes, épaules).
     </div>
-    <button class="reset-btn" id="resetProgress">Réinitialiser la progression de cette session</button>
+    <button class="reset-btn" id="resetProgress">Réinitialiser toute la progression</button>
   </div>
 </section>
 
@@ -330,28 +331,44 @@ nav.bottom button.active .ic{opacity:1;}
 <div class="toast" id="toast"></div>
 
 <script>
-/* board grip diagram — mirrors the physical push-up board (2 rows x 3 grip widths) */
+/* Board schematic — 10 holes per panel, positions measured from a straight-on
+   photo of the real board. CHEST/TRICEPS pairings confirmed by the person directly. */
+function panelHoles(mirror){
+  const pts = {
+    topBlue:[15,15], topGreen:[40,13], topYellow:[63,13], topRed:[88,17],
+    midGreen:[10,48], midBlue:[52,50],
+    botYellow:[17,85], botGreen:[42,87], botBlue:[64,85], botBlack:[88,83],
+  };
+  if(!mirror) return pts;
+  const m={};
+  Object.entries(pts).forEach(([k,[x,y]])=>{ m[k]=[100-x,y]; });
+  return m;
+}
 function boardDiagram(highlightKey,accent){
-  const rows=[35,65,95,125];
-  const widths={wide:78, mid:52, narrow:28};
-  let dots='';
-  const order=['wide','mid','narrow'];
-  rows.forEach(ry=>{
-    order.forEach(k=>{
-      const isHi = k===highlightKey;
-      const x1=100-widths[k], x2=100+widths[k];
-      const c = isHi ? accent : '#3A3F46';
-      const r = isHi ? 7 : 5.5;
-      dots += `<circle cx="${x1}" cy="${ry}" r="${r}" fill="${c}"/>`;
-      dots += `<circle cx="${x2}" cy="${ry}" r="${r}" fill="${c}"/>`;
+  const panels=[panelHoles(true), panelHoles(false)];
+  const W=260,H=160,panelW=100,gap=20;
+  const offsets=[10, 10+panelW+gap];
+  // confirmed on the real board: CHEST = topRed+botBlack (vertical, outer edge);
+  // TRICEPS = topYellow+botBlack (diagonal, shares the same bottom hole as CHEST)
+  const PATTERNS = {wide:['topRed','botBlack'], narrow:['topYellow','botBlack'], back:['botYellow','topBlue']};
+  const hiKeys = PATTERNS[highlightKey] || PATTERNS.wide;
+  let body=`<rect width="${W}" height="${H}" fill="#0B0D0F" rx="16"/>`;
+  panels.forEach((panel,pi)=>{
+    const ox=offsets[pi];
+    body+=`<rect x="${ox-4}" y="10" width="${panelW+8}" height="${H-20}" rx="14" fill="#15181C" stroke="#22262c" stroke-width="2"/>`;
+    const hiPts = hiKeys.map(k=>panel[k]);
+    const [p1,p2] = hiPts;
+    body+=`<line x1="${(ox+p1[0]*0.9).toFixed(1)}" y1="${(16+p1[1]*1.25).toFixed(1)}" x2="${(ox+p2[0]*0.9).toFixed(1)}" y2="${(16+p2[1]*1.25).toFixed(1)}" stroke="${accent}" stroke-width="3" stroke-linecap="round" opacity="0.55"/>`;
+    Object.entries(panel).forEach(([k,[x,y]])=>{
+      const px=ox+x*0.9, py=16+y*1.25;
+      const isHi = hiKeys.includes(k);
+      const r = isHi?8:5.5;
+      const fill = isHi?accent:'#2A2E34';
+      body+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${fill}"/>`;
     });
   });
-  const svg = `<svg width="90" height="112" viewBox="0 0 200 155" xmlns="http://www.w3.org/2000/svg">
-    <rect x="18" y="14" width="164" height="128" rx="16" fill="#1B1F24" stroke="#2A2F36" stroke-width="2"/>
-    <line x1="100" y1="20" x2="100" y2="136" stroke="#2A2F36" stroke-width="2"/>
-    ${dots}
-  </svg>`;
-  return svg;
+  body+=`<rect x="${offsets[1]-16}" y="${H/2-8}" width="12" height="16" rx="3" fill="#0E1013"/>`;
+  return `<svg width="90" height="${Math.round(90*H/W)}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 }
 
 const COL = '#EDEFF2';
@@ -362,17 +379,17 @@ const COL = '#EDEFF2';
 const EX = {
   pompesLarges: {
     name:'Pompes larges', muscle:'pecs',
-    desc:'Prise extérieure sur la board (grip jaune). Cible la largeur des pectoraux.',
+    desc:'Sur la board, utilise la position « CHEST » indiquée sur le schéma (trous 4 et 10). Cible la largeur des pectoraux.',
     tips:['Corps gainé, ligne droite tête-talons','Descendre jusqu\u2019à frôler le sol','Coudes à ~45° du buste, pas collés'],
     variant:'Pieds surélevés sur une chaise pour augmenter la charge.',
-    board:'wide'
+    boardPattern:{label:'CHEST', color:'#D6455B'}, board:'wide'
   },
   pompesDiamant: {
     name:'Pompes diamant', muscle:'triceps',
-    desc:'Prise resserrée sur la board (grip bleu, mains proches). Cible triceps + pecs internes.',
+    desc:'Sur la board, utilise la position « TRICEPS » indiquée sur le schéma (trous 10 et 3). Cible triceps + pecs internes.',
     tips:['Coudes proches du corps','Descendre lentement, ne pas rebondir','Garder les hanches alignées'],
     variant:'Pieds surélevés, ou pause 2s en bas.',
-    board:'narrow'
+    boardPattern:{label:'TRICEPS', color:'#D9B23E'}, board:'narrow'
   },
   pompesInclin: {
     name:'Pompes mains surélevées', muscle:'pecs',
@@ -382,9 +399,9 @@ const EX = {
   },
   pompesDeclin: {
     name:'Pompes pieds surélevés', muscle:'pecs',
-    desc:'Pieds sur une chaise, mains au sol. Angle déliné, cible le haut des pectoraux et l\u2019épaule avant, version plus dure.',
+    desc:'Pieds sur une chaise, mains au sol (ou sur la board, prise large, pour varier l\u2019appui). Angle déliné, cible le haut des pectoraux et l\u2019épaule avant, version plus dure.',
     tips:['Ne pas laisser les hanches s\u2019affaisser','Regard légèrement vers l\u2019avant, pas vers le bas','Contrôler la remontée'],
-    variant:'Élever encore les pieds (table basse) pour plus de charge.'
+    variant:'Élever encore les pieds (table basse) pour plus de charge, ou mains sur la board pour plus d\u2019amplitude.'
   },
   pompesArcher: {
     name:'Pompes archer', muscle:'pecs',
@@ -434,17 +451,12 @@ const EX = {
     tips:['Légère flexion de coude fixe tout du long','Sentir l\u2019étirement en position basse','Ne pas remonter en claquant les mains'],
     variant:'Ralentir le tempo en phase d\u2019étirement (3s).'
   },
-  tirageBande: {
-    name:'Tirage vertical bande', muscle:'dos',
-    desc:'Bande ancrée en hauteur (haut de porte), on tire les mains vers la poitrine en ouvrant les coudes. Cible le grand dorsal — largeur du dos, complément esthétique à ce que l\u2019escalade construit en force.',
-    tips:['Poitrine sortie, ne pas tirer avec le bas du dos','Coudes vers le bas et légèrement en arrière','Pause 1s en position basse'],
-    variant:'Faire en unilatéral pour plus d\u2019amplitude par côté.'
-  },
-  rowBande: {
-    name:'Row bande (rowing horizontal)', muscle:'dos',
-    desc:'Bande ancrée devant à hauteur de poitrine, on tire les coudes vers l\u2019arrière en serrant les omoplates. Cible le milieu du dos — épaisseur, complément à l\u2019escalade.',
-    tips:['Omoplates qui se rapprochent, pas juste les bras','Coudes proches du corps','Ne pas arrondir le dos en tirant'],
-    variant:'Pause 1-2s en contraction maximale à chaque répétition.'
+  renegadeRow: {
+    name:'Renegade row (board)', muscle:'dos',
+    desc:'En position de pompe, mains sur la board en position « BACK » (trous 7 et 1), on tire une poignée vers les côtes en alternance, en gainant fort avec le bras qui reste au sol.',
+    tips:['Hanches fixes, ne pas tourner le buste','Pieds écartés pour plus de stabilité','Mouvement lent et contrôlé, pas d\u2019élan'],
+    variant:'Rapprocher les pieds pour plus d\u2019instabilité, ou ralentir la descente.',
+    boardPattern:{label:'BACK', color:'#3DA35D'}, board:'back'
   },
   rollout: {
     name:'Ab wheel rollout', muscle:'core',
@@ -501,19 +513,19 @@ const EX = {
 /* ============================================================
    PROGRAM — 5 jours
    ============================================================ */
-const MCOLOR = {pecs:'#FF4B26', epaules:'#4B9FFF', triceps:'#FFC94D', core:'#39D98A', dos:'#9B7BFF'};
-const MLABEL = {pecs:'Pectoraux', epaules:'Épaules', triceps:'Triceps', core:'Abdos / Gainage', dos:'Dos (accessoire)'};
+const MCOLOR = {pecs:'#FF4B26', epaules:'#4B9FFF', triceps:'#FFC94D', core:'#9B7BFF', dos:'#3DA35D'};
+const MLABEL = {pecs:'Pectoraux', epaules:'Épaules', triceps:'Triceps', core:'Abdos / Gainage', dos:'Dos'};
 
 const DAYS = [
   {
     id:'j1', num:'JOUR 1', title:'Pectoraux + Abdos', muscles:['pecs','core','dos'], duration:75, color:MCOLOR.pecs,
-    objective:'Construire l\u2019épaisseur des pectoraux avec des variantes exigeantes en poids de corps, un accessoire dos léger pour la largeur, puis un vrai bloc abdos.',
+    objective:'Construire l\u2019épaisseur des pectoraux avec des variantes exigeantes en poids de corps, un renegade row léger pour la largeur du dos, puis un vrai bloc abdos.',
     items:[
       {ex:'pompesLarges', sets:4, reps:'10-15', rest:90, rir:'RIR 1'},
       {ex:'dipsChaises', sets:4, reps:'8-12', rest:90, rir:'RIR 1'},
       {ex:'pompesDeclin', sets:3, reps:'10-15', rest:75, rir:'RIR 1-2'},
       {ex:'flyeBand', sets:3, reps:'12-15', rest:60, rir:'RIR 2'},
-      {ex:'tirageBande', sets:3, reps:'12-15', rest:60, rir:'RIR 2'},
+      {ex:'renegadeRow', sets:3, reps:'10-12 / côté', rest:75, rir:'RIR 2'},
       {ex:'crunch', sets:3, reps:'20', rest:45, rir:'RIR 1'},
       {ex:'legRaise', sets:3, reps:'15', rest:45, rir:'RIR 1'},
       {ex:'plankHold', sets:3, reps:'40s', rest:45, rir:'Maintien'},
@@ -535,13 +547,13 @@ const DAYS = [
   },
   {
     id:'j3', num:'JOUR 3', title:'Pectoraux — Haut & Tempo + Abdos', muscles:['pecs','core','dos'], duration:70, color:MCOLOR.pecs,
-    objective:'Cibler le haut des pectoraux sous un autre angle, tempo lent, accessoire dos (épaisseur), puis abdos bas/gainage.',
+    objective:'Cibler le haut des pectoraux sous un autre angle, tempo lent, renegade row (épaisseur du dos), puis abdos bas/gainage.',
     items:[
       {ex:'pompesInclin', sets:4, reps:'15-20', rest:75, rir:'RIR 1 · tempo 3-1-1'},
       {ex:'pompesArcher', sets:3, reps:'6-10 / côté', rest:75, rir:'RIR 1'},
       {ex:'flyeBand', sets:3, reps:'15', rest:60, rir:'RIR 2'},
       {ex:'dipsChaises', sets:3, reps:'10-15', rest:75, rir:'RIR 1 · tempo lent'},
-      {ex:'rowBande', sets:3, reps:'12-15', rest:60, rir:'RIR 2'},
+      {ex:'renegadeRow', sets:3, reps:'10-12 / côté', rest:75, rir:'RIR 2'},
       {ex:'reverseCrunch', sets:3, reps:'15', rest:45, rir:'RIR 1'},
       {ex:'rollout', sets:3, reps:'8-12', rest:60, rir:'RIR 1'},
       {ex:'plankHold', sets:3, reps:'40s', rest:45, rir:'Maintien'},
@@ -559,8 +571,8 @@ const DAYS = [
       ]},
       {name:'Circuit B · 2 tours · repos 90s entre tours', items:[
         {ex:'pompesDiamant', sets:1, reps:'10', rest:0, rir:'RIR 1'},
-        {ex:'reardeltBand', sets:1, reps:'15', rest:0, rir:'RIR 1'},
-        {ex:'tirageBande', sets:1, reps:'12', rest:0, rir:'RIR 1'},
+        {ex:'flyeBand', sets:1, reps:'15', rest:0, rir:'RIR 1'},
+        {ex:'renegadeRow', sets:1, reps:'8 / côté', rest:0, rir:'RIR 1'},
       ]},
       {name:'Circuit Abdos · 2 tours · repos 60s entre tours', items:[
         {ex:'crunch', sets:1, reps:'20', rest:0, rir:''},
@@ -572,12 +584,12 @@ const DAYS = [
   },
   {
     id:'j5', num:'JOUR 5', title:'Hypertrophie — Finisher', muscles:['pecs','epaules','triceps','core','dos'], duration:65, color:MCOLOR.core,
-    objective:'Fin de semaine : techniques avancées (rest-pause, AMRAP) sur le push, accessoire dos, puis double finisher push + abdos.',
+    objective:'Fin de semaine : techniques avancées (rest-pause, AMRAP) sur le push, renegade row, puis double finisher push + abdos.',
     items:[
       {ex:'pompesLarges', sets:3, reps:'AMRAP + 2 mini-séries', rest:120, rir:'RIR 0 · rest-pause'},
-      {ex:'kickbackBand', sets:3, reps:'15 / bras', rest:45, rir:'RIR 1'},
+      {ex:'pompesArcher', sets:3, reps:'6-10 / côté', rest:45, rir:'RIR 1'},
       {ex:'pike', sets:3, reps:'AMRAP', rest:90, rir:'RIR 0'},
-      {ex:'rowBande', sets:3, reps:'12-15', rest:60, rir:'RIR 2'},
+      {ex:'renegadeRow', sets:3, reps:'10-12 / côté', rest:75, rir:'RIR 2'},
     ],
     finisher:{name:'Finisher push · 5 tours · repos 90s entre tours', items:[
       {ex:'pompesDiamant', sets:1, reps:'10', rest:0, rir:''},
@@ -593,8 +605,11 @@ const DAYS = [
 ];
 
 /* ============================================================
-   STATE (in-memory only — no localStorage per project rules)
+   STATE — persisted to localStorage on this device (this file runs
+   as a hosted/standalone page in Safari, not inside a Claude.ai
+   artifact preview, so real browser storage is available and safe).
    ============================================================ */
+const STORAGE_KEY = 'pushProgram_progress_v1';
 const state = {
   currentDay:null,
   completed:{}, // dayId -> Set of exercise-item keys
@@ -602,6 +617,25 @@ const state = {
   timer:{seconds:90, remaining:90, running:false, interval:null, total:90},
 };
 DAYS.forEach(d=>{state.completed[d.id]=new Set();});
+
+function saveProgress(){
+  try{
+    const obj={};
+    Object.keys(state.completed).forEach(k=>{ obj[k]=[...state.completed[k]]; });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+  }catch(e){ /* storage unavailable — fail silently, session still works */ }
+}
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const obj = JSON.parse(raw);
+    Object.keys(obj).forEach(k=>{
+      if(state.completed[k]) state.completed[k] = new Set(obj[k]);
+    });
+  }catch(e){ /* corrupted or unavailable — start fresh */ }
+}
+loadProgress();
 
 function flatItemsOf(day){
   let out=[];
@@ -666,7 +700,7 @@ function exoCardHtml(item, day){
   const ex = EX[item.ex];
   const accent = MCOLOR[ex.muscle];
   const isDone = state.completed[day.id].has(item.key);
-  const boardHtml = ex.board ? `<div class="board-mini">${boardDiagram(ex.board, accent)}<div class="bt">Position sur ta board : prise ${ex.board==='wide'?'extérieure (large)':'intérieure (diamant/serrée)'}.</div></div>` : '';
+  const boardHtml = ex.boardPattern ? `<div class="board-mini">${boardDiagram(ex.board, ex.boardPattern.color)}<div class="bt"><b>Pattern « ${ex.boardPattern.label} »</b> sur ta board.<br>2 trous colorés par panneau = où insérer chaque poignée.</div></div>` : '';
   return `<div class="exo-card ${isDone?'complete':''}" data-key="${item.key}" style="--dcolor:${accent}">
     <div class="exo-head">
       <div>
@@ -720,6 +754,7 @@ function renderExoList(day){
 function toggleDone(day, key){
   const set = state.completed[day.id];
   if(set.has(key)) set.delete(key); else set.add(key);
+  saveProgress();
   renderExoList(day);
   updateDayProgress(day);
   if(set.has(key)) showToast('Exercice validé 💪');
@@ -864,6 +899,7 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()
 
 document.getElementById('resetProgress').addEventListener('click',()=>{
   DAYS.forEach(d=>state.completed[d.id]=new Set());
+  saveProgress();
   showToast('Progression réinitialisée');
   renderPlanning();
   if(state.currentDay) { const d=DAYS.find(x=>x.id===state.currentDay); renderExoList(d); updateDayProgress(d); }
