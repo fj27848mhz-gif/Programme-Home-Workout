@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Légumes — Guide de cuisson</title>
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --bg:#FAF6EF;
+    --bg-soft:#F1E9DA;
+    --card:#FFFFFF;
+    --card-line:#EAE1CF;
+    --text:#2A241B;
+    --text-soft:#7A6F5C;
+    --accent:#8B6A3B;      /* moutarde / bois doré */
+    --accent-ink:#FFFFFF;
+    --accent2:#AE5A34;     /* argile / paprika, usage rare */
+    --chip-bg:#F1E9DA;
+    --chip-active:#2A241B;
+    --chip-active-ink:#FAF6EF;
+    --shadow: 0 10px 30px rgba(42,36,27,.08);
+    --shadow-lg: 0 20px 50px rgba(42,36,27,.18);
+    --radius-lg:26px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --serif: "Iowan Old Style","Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
+    --sans: -apple-system, BlendedRoundedUI, "SF Pro Rounded", "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  html[data-theme="dark"]{
+    --bg:#1A160F;
+    --bg-soft:#221C13;
+    --card:#241E15;
+    --card-line:#3A3120;
+    --text:#F3EBDA;
+    --text-soft:#B7A98C;
+    --accent:#E0B86A;
+    --accent-ink:#241A0C;
+    --accent2:#E08657;
+    --chip-bg:#2E271A;
+    --chip-active:#E0B86A;
+    --chip-active-ink:#241A0C;
+    --shadow: 0 10px 30px rgba(0,0,0,.45);
+    --shadow-lg: 0 24px 60px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);}
+  body{
+    padding-bottom:56px;
+    transition:background .35s ease, color .35s ease;
+    overscroll-behavior-y:none;
+  }
+  h1,h2,h3{font-family:var(--serif); font-weight:600; margin:0;}
+  button{font-family:inherit;}
+  ::selection{background:var(--accent); color:var(--accent-ink);}
+
+  /* ============ HEADER ============ */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(14px) saturate(1.4);
+    -webkit-backdrop-filter:blur(14px) saturate(1.4);
+    padding:14px 18px 10px;
+    border-bottom:1px solid var(--card-line);
+  }
+  .top-row{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand .leaf{
+    width:38px;height:38px;border-radius:14px 8px 14px 8px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+    box-shadow:var(--shadow);
+  }
+  .brand h1{font-size:21px; letter-spacing:.2px;}
+  .brand span{display:block; font-family:var(--sans); font-size:11px; color:var(--text-soft); letter-spacing:.4px; text-transform:uppercase;}
+  .icon-btn{
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--card-line);
+    background:var(--card); color:var(--text); font-size:17px;
+    display:flex;align-items:center;justify-content:center; cursor:pointer;
+    transition:transform .15s ease, background .2s;
+  }
+  .icon-btn:active{transform:scale(.9);}
+  .icon-btn.active{background:var(--accent); color:var(--accent-ink); border-color:transparent;}
+
+  .search-wrap{margin-top:12px; position:relative;}
+  .search-wrap input{
+    width:100%; padding:13px 42px 13px 16px; border-radius:16px; border:1px solid var(--card-line);
+    background:var(--card); color:var(--text); font-size:15.5px; outline:none;
+  }
+  .search-wrap input:focus{border-color:var(--accent);}
+  .search-wrap .sico{position:absolute; right:14px; top:50%; transform:translateY(-50%); opacity:.5; font-size:16px;}
+
+  .chips{display:flex; gap:8px; overflow-x:auto; margin-top:12px; padding-bottom:2px; scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto; padding:8px 14px; border-radius:999px; background:var(--chip-bg);
+    color:var(--text-soft); font-size:13.5px; font-weight:600; border:1px solid transparent;
+    cursor:pointer; white-space:nowrap; transition:all .15s ease;
+  }
+  .chip.active{background:var(--chip-active); color:var(--chip-active-ink);}
+
+  .tools-row{display:flex; gap:8px; margin-top:10px;}
+  .tools-row button{
+    flex:1; padding:9px 8px; border-radius:12px; border:1px dashed var(--card-line);
+    background:transparent; color:var(--text-soft); font-size:12.5px; cursor:pointer;
+  }
+  .tools-row button:active{background:var(--bg-soft);}
+
+  /* ============ GRID ============ */
+  main{padding:16px;}
+  .section-label{font-size:12px; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-soft); margin:22px 4px 10px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px;}
+
+  .card{
+    background:var(--card); border:1px solid var(--card-line); border-radius:var(--radius-lg);
+    padding:16px 14px 14px; cursor:pointer; position:relative; overflow:hidden;
+    box-shadow:var(--shadow); transition:grid-column .3s ease, transform .15s ease;
+  }
+  .card:active{transform:scale(.97);}
+  .card.open{grid-column:1 / -1;}
+  .blob{
+    width:56px; height:56px; display:flex; align-items:center; justify-content:center; font-size:28px;
+    background:var(--bg-soft);
+    border-radius:60% 40% 55% 45% / 50% 55% 45% 50%;
+    margin-bottom:10px;
+  }
+  .card h3{font-size:16.5px; margin-bottom:4px;}
+  .card .meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .tag{font-size:10.5px; font-weight:700; color:var(--text-soft); background:var(--bg-soft); padding:4px 8px; border-radius:8px;}
+  .fav-btn{
+    position:absolute; top:12px; right:12px; width:30px;height:30px; border-radius:50%;
+    border:none; background:color-mix(in srgb, var(--card) 60%, transparent); font-size:15px;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .fav-btn.active{color:var(--accent2);}
+
+  /* ============ DETAIL (inline expanded) ============ */
+  .detail{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .card.open .detail{max-height:4000px; margin-top:14px;}
+  .detail-inner{border-top:1px solid var(--card-line); padding-top:14px;}
+  .block{margin-bottom:16px;}
+  .block h4{font-size:11.5px; text-transform:uppercase; letter-spacing:.8px; color:var(--accent); margin-bottom:8px; font-family:var(--sans); font-weight:800;}
+  .pillrow{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{background:var(--bg-soft); border-radius:12px; padding:8px 12px; font-size:13px; color:var(--text);}
+  .steps{list-style:none; margin:0; padding:0; counter-reset:step;}
+  .steps li{
+    counter-increment:step; position:relative; padding:9px 0 9px 34px; font-size:14.5px; line-height:1.4;
+    border-bottom:1px dashed var(--card-line);
+  }
+  .steps li:last-child{border-bottom:none;}
+  .steps li::before{
+    content:counter(step); position:absolute; left:0; top:8px; width:22px;height:22px;border-radius:50%;
+    background:var(--accent); color:var(--accent-ink); font-size:11.5px; font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .mini-methods{display:flex; flex-direction:column; gap:8px;}
+  .mini-methods .m{background:var(--bg-soft); border-radius:14px; padding:10px 12px;}
+  .mini-methods .m b{font-size:13.5px;}
+  .mini-methods .m p{margin:2px 0 0; font-size:12.8px; color:var(--text-soft);}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .statbox{background:var(--bg-soft); border-radius:14px; padding:10px 12px;}
+  .statbox span{display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--text-soft);}
+  .statbox b{font-size:15px;}
+  .season-lvl{margin-bottom:8px; padding:10px 12px; border-radius:14px; background:var(--bg-soft);}
+  .season-lvl b{font-size:12.5px; color:var(--accent2);}
+  .season-lvl p{margin:3px 0 0; font-size:13.5px;}
+  .mistakes{display:flex; flex-direction:column; gap:6px;}
+  .mistakes li{list-style:none; font-size:13.5px; padding:8px 10px; border-radius:10px; background:var(--bg-soft); display:flex; gap:8px;}
+  .mistakes li::before{content:"✕"; color:var(--accent2); font-weight:900;}
+  .dishcard{background:var(--bg-soft); border-radius:16px; padding:12px 14px;}
+  .dishcard h5{margin:0 0 4px; font-family:var(--serif); font-size:16px;}
+  .nutri{display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--text-soft);}
+  .nutri b{color:var(--text); font-size:13px;}
+  .detail-actions{display:flex; gap:8px; margin-top:6px;}
+  .detail-actions button{
+    flex:1; padding:11px; border-radius:14px; border:none; font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .btn-primary{background:var(--accent); color:var(--accent-ink);}
+  .btn-ghost{background:var(--bg-soft); color:var(--text);}
+
+  /* ============ COOKING MODE ============ */
+  .cook-overlay{
+    position:fixed; inset:0; background:var(--bg); z-index:100; display:none; flex-direction:column;
+  }
+  .cook-overlay.show{display:flex;}
+  .cook-head{display:flex; justify-content:space-between; align-items:center; padding:18px 20px;}
+  .cook-body{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;}
+  .cook-num{font-size:15px; color:var(--accent); font-weight:800; letter-spacing:1px; margin-bottom:14px;}
+  .cook-text{font-family:var(--serif); font-size:clamp(26px,7vw,40px); line-height:1.3; max-width:520px;}
+  .cook-nav{display:flex; gap:14px; padding:26px 20px 34px;}
+  .cook-nav button{
+    flex:1; padding:18px; border-radius:20px; border:none; font-size:17px; font-weight:800; cursor:pointer;
+  }
+
+  /* ============ TOP BUTTON / TOAST ============ */
+  .totop{
+    position:fixed; bottom:20px; right:18px; width:46px;height:46px;border-radius:50%;
+    background:var(--accent); color:var(--accent-ink); border:none; font-size:18px; box-shadow:var(--shadow-lg);
+    display:none; align-items:center; justify-content:center; cursor:pointer; z-index:50;
+  }
+  .totop.show{display:flex;}
+  .toast{
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+    background:var(--text); color:var(--bg); padding:11px 18px; border-radius:14px; font-size:13.5px;
+    transition:all .25s ease; z-index:120; pointer-events:none;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  .empty{text-align:center; padding:60px 20px; color:var(--text-soft);}
+  .empty .big{font-size:38px; margin-bottom:10px;}
+
+  @media (min-width:640px){ .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));} }
+
+  @media print{
+    header.top, .totop, .cook-overlay, .fav-btn, .detail-actions, .tools-row{display:none !important;}
+    body{padding:0;}
+    .card{box-shadow:none; border:none;}
+    .grid .card:not(.open){display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand">
+      <div class="leaf">🥬</div>
+      <div>
+        <h1>Légumes</h1>
+        <span>Guide de cuisson</span>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="icon-btn" id="favToggle" title="Favoris">♡</button>
+      <button class="icon-btn" id="themeToggle" title="Thème">☾</button>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <input id="search" type="text" placeholder="Chercher un légume…" autocomplete="off">
+    <span class="sico">🔍</span>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="tools-row">
+    <button id="openAll">Tout ouvrir</button>
+    <button id="closeAll">Tout fermer</button>
+  </div>
+</header>
+
+<main>
+  <div class="section-label" id="labelLegumes">Légumes</div>
+  <div class="grid" id="grid"></div>
+  <div class="section-label" id="labelFeculents">Féculents utiles</div>
+  <div class="grid" id="gridFeculents"></div>
+  <div class="empty" id="emptyState" style="display:none;">
+    <div class="big">🌱</div>
+    Aucun légume ne correspond à ta recherche.
+  </div>
+</main>
+
+<button class="totop" id="totop">↑</button>
+<div class="toast" id="toast"></div>
+
+<div class="cook-overlay" id="cookOverlay">
+  <div class="cook-head">
+    <button class="icon-btn" id="cookClose">✕</button>
+    <b id="cookTitle" style="font-family:var(--serif);"></b>
+    <div style="width:40px;"></div>
+  </div>
+  <div class="cook-body">
+    <div class="cook-num" id="cookNum"></div>
+    <div class="cook-text" id="cookText"></div>
+  </div>
+  <div class="cook-nav">
+    <button class="btn-ghost" id="cookPrev">← Précédent</button>
+    <button class="btn-primary" id="cookNext">Suivant →</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DONNÉES — chaque légume : préparation, cuisson, temps, assaisonnements,
+   sauces, associations, idée de plat, erreurs, nutrition
+   ============================================================ */
+const VEGGIES = [
+{id:'brocoli', n:'Brocoli', icon:'🥦', tags:['four','vapeur','rapide','facile','faiblecal'], prep:5, cook:12, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:'Séparer en petits bouquets réguliers, garder un peu de tige pelée', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Four', steps:['Couper en petits bouquets égaux','Assaisonner avec un filet d\'huile, sel, poivre','Préchauffer le four à 200°C','Étaler sur la plaque sans superposer','Cuire 12 min en retournant à mi-cuisson','Vérifier : pointe de couteau facile, bords légèrement dorés']},
+  other:[{name:'Vapeur',text:'6-7 min, garde le croquant et la couleur vive'},{name:'Poêle',text:'Blanchir 2 min puis saisir 5 min à feu vif'}],
+  four:'200°C', feu:'Vif', tourner:'À mi-cuisson',
+  season:{s:'Ail, poivre, un filet de citron', r:'Paprika fumé, ail, piment doux', m:'Cumin, ail, zeste de citron'},
+  sauces:['Skyr, ail, citron et ciboulette','Sauce soja réduite en sel et un peu de gingembre'],
+  pair:['Poulet','Saumon','Riz','Œufs'],
+  dish:{name:'Brocoli rôti, poulet et riz', ing:['Brocoli','Filet de poulet','Riz','Ail, citron'], steps:['Cuire le riz','Rôtir le brocoli au four','Poêler le poulet en dés avec ail','Assembler et arroser de citron'], time:'25 min'},
+  mistakes:['Le cuire trop longtemps (il devient mou et gris)','Surcharger la plaque (il cuit à la vapeur au lieu de rôtir)'],
+  nutr:{kcal:34, fibres:'2,6 g', micro:'Vitamine C, K'}},
+
+{id:'epinards-frais', n:'Épinards frais', icon:'🥬', tags:['poele','tresrapide','facile','faiblecal'], prep:5, cook:4, diff:'Facile',
+  prepInfo:{laver:'Plusieurs eaux pour retirer la terre', eplucher:false, couper:false, decongeler:false, egoutter:true, secher:false},
+  method:{name:'Poêle', steps:['Laver les épinards frais','Bien égoutter','Mettre dans une grande poêle chaude, sans huile au début','Cuire seulement 3-4 minutes','Remuer jusqu\'à ce qu\'ils réduisent en volume','Assaisonner seulement à la fin']},
+  other:[{name:'Cru',text:'En salade avec une vinaigrette légère'}],
+  four:'—', feu:'Vif', tourner:'En remuant en continu',
+  season:{s:'Sel, poivre, un peu de beurre ou d\'huile', r:'Ail, muscade, poivre', m:'Citron, ail, huile d\'olive'},
+  sauces:['Fromage blanc, moutarde et poivre'],
+  pair:['Œufs','Saumon','Poulet','Colin'],
+  dish:{name:'Épinards, œufs et pain complet', ing:['Épinards frais','2 œufs','Pain complet','Ail'], steps:['Faire tomber les épinards en poêle','Pousser sur le côté, cuire les œufs','Servir avec le pain grillé'], time:'8 min'},
+  mistakes:['Ne pas assez égoutter avant cuisson','Saler trop tôt (ils rendent trop d\'eau)'],
+  nutr:{kcal:23, fibres:'2,2 g', micro:'Fer, vitamine K'}},
+
+{id:'epinards-surgeles', n:'Épinards surgelés', icon:'🧊', tags:['poele','surgele','rapide','facile','faiblecal'], prep:1, cook:8, diff:'Facile',
+  prepInfo:{laver:false, eplucher:false, couper:false, decongeler:'Directement en poêle, pas besoin de décongeler avant', egoutter:false, secher:false},
+  method:{name:'Poêle', steps:['Mettre les épinards surgelés directement dans une poêle','Cuire à feu moyen environ 8 minutes au total','Laisser décongeler doucement en remuant','Faire évaporer toute l\'eau rendue','Ajouter ail, sel et poivre','Ajouter en option un peu de Philadelphia Light, skyr ou fromage blanc']},
+  other:[{name:'Micro-ondes',text:'Décongeler 4 min puis finir 2 min en poêle pour évaporer l\'eau'}],
+  four:'—', feu:'Moyen', tourner:'En remuant régulièrement',
+  season:{s:'Ail, sel, poivre', r:'Muscade, ail, poivre', m:'Cumin, ail, citron'},
+  sauces:['Philadelphia Light détendu avec un peu d\'eau ou de citron','Skyr, ail et poivre'],
+  pair:['Œufs','Poulet','Saumon','Colin'],
+  dish:{name:'Épinards crémeux et colin', ing:['Épinards surgelés','Filet de colin','Ail','Fromage blanc'], steps:['Cuire les épinards jusqu\'à évaporation complète','Ajouter fromage blanc et ail','Poêler le colin à part','Servir ensemble'], time:'15 min'},
+  mistakes:['Ne pas faire évaporer l\'eau (le plat devient liquide)','Ajouter le fromage trop tôt (il tourne à la chaleur)'],
+  nutr:{kcal:23, fibres:'2,4 g', micro:'Fer, vitamine A'}},
+
+{id:'choufleur', n:'Chou-fleur', icon:'🥦', tags:['four','vapeur','facile'], prep:8, cook:20, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:'Séparer en bouquets de taille égale', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Four', steps:['Séparer en bouquets réguliers','Sécher soigneusement','Assaisonner avec huile mesurée, sel, épices','Étaler sans superposer sur la plaque','Cuire 20 min à 210°C en retournant à mi-cuisson','Vérifier que les bords sont dorés']},
+  other:[{name:'Vapeur',text:'10-12 min pour une texture fondante'},{name:'Airfryer',text:'15 min à 200°C, secouer à mi-cuisson'}],
+  four:'210°C', feu:'—', tourner:'À mi-cuisson',
+  season:{s:'Ail, poivre, sel', r:'Curry, cumin, ail', m:'Paprika fumé, citron, thym'},
+  sauces:['Cottage cheese mixé, ail et herbes','Skyr, citron et ciboulette'],
+  pair:['Poulet','Riz','Saumon','Œufs'],
+  dish:{name:'Chou-fleur rôti au curry', ing:['Chou-fleur','Curry','Ail','Riz'], steps:['Assaisonner le chou-fleur au curry','Rôtir 20 min au four','Servir sur riz avec un yaourt nature'], time:'30 min'},
+  mistakes:['Ne pas sécher avant le four (il devient mou au lieu de doré)','Mettre trop d\'huile'],
+  nutr:{kcal:25, fibres:'2 g', micro:'Vitamine C'}},
+
+{id:'choux-bruxelles', n:'Choux de Bruxelles', icon:'🥬', tags:['four','facile'], prep:8, cook:22, diff:'Facile',
+  prepInfo:{laver:true, eplucher:'Retirer les feuilles abîmées', couper:'En deux dans la longueur', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Four', steps:['Couper les choux en deux','Bien sécher','Assaisonner (sel, poivre, épices)','Ajouter une petite quantité d\'huile','Cuire au four jusqu\'à ce qu\'ils soient dorés (20-22 min)','Vérifier la coloration des bords, croustillante']},
+  other:[{name:'Airfryer',text:'14 min à 200°C, secouer à mi-cuisson'},{name:'Poêle',text:'Après blanchiment rapide, saisir face coupée 6-7 min'}],
+  four:'210°C', feu:'—', tourner:'À mi-cuisson',
+  season:{s:'Sel, poivre, ail', r:'Moutarde, ail, herbes', m:'Vinaigre d\'alcool, moutarde, poivre'},
+  sauces:['Moutarde légère détendue avec un peu d\'eau'],
+  pair:['Poulet','Steak haché 5%','Pommes de terre','Saumon'],
+  dish:{name:'Choux de Bruxelles dorés et poulet', ing:['Choux de Bruxelles','Poulet','Moutarde','Ail'], steps:['Rôtir les choux au four','Poêler le poulet mariné à la moutarde','Servir ensemble'], time:'28 min'},
+  mistakes:['Cuisson longue à l\'eau (ils deviennent amers et mous)','Ne pas les sécher avant cuisson'],
+  nutr:{kcal:43, fibres:'3,8 g', micro:'Vitamine C, K'}},
+
+{id:'haricots-verts', n:'Haricots verts', icon:'🫛', tags:['vapeur','poele','rapide','facile'], prep:6, cook:10, diff:'Facile',
+  prepInfo:{laver:true, eplucher:'Équeuter aux deux bouts', couper:false, decongeler:false, egoutter:true, secher:true},
+  method:{name:'Vapeur puis poêle', steps:['Équeuter les haricots','Cuire à la vapeur 8 min','Égoutter et bien sécher','Chauffer une poêle avec un peu d\'huile','Saisir 2-3 min pour développer le goût','Assaisonner en fin de cuisson']},
+  other:[{name:'Eau bouillante',text:'7-8 min puis refroidir à l\'eau froide pour garder la couleur'},{name:'Four',text:'15 min à 200°C avec ail et huile mesurée'}],
+  four:'200°C', feu:'Vif', tourner:'En remuant',
+  season:{s:'Ail, poivre', r:'Amandes effilées, ail, citron', m:'Tomate, ail, herbes de Provence'},
+  sauces:['Vinaigre d\'alcool et moutarde'],
+  pair:['Steak haché 5%','Saumon','Pommes de terre','Œufs'],
+  dish:{name:'Haricots verts, ail et amandes', ing:['Haricots verts','Ail','Amandes effilées'], steps:['Cuire les haricots à la vapeur','Saisir en poêle avec ail','Ajouter les amandes en fin de cuisson'], time:'15 min'},
+  mistakes:['Faire bouillir trop longtemps (perte de couleur et de croquant)','Ne pas les refroidir après cuisson vapeur si servis froids'],
+  nutr:{kcal:31, fibres:'2,7 g', micro:'Vitamine C, folates'}},
+
+{id:'asperges', n:'Asperges', icon:'🌱', tags:['four','poele','rapide','facile'], prep:5, cook:10, diff:'Facile',
+  prepInfo:{laver:true, eplucher:'La base si asperges vertes épaisses', couper:'Casser le talon fibreux', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Four', steps:['Casser le talon fibreux','Sécher','Assaisonner avec huile mesurée, sel, poivre','Étaler en une seule couche','Cuire 10 min à 200°C','Vérifier que la pointe est tendre']},
+  other:[{name:'Poêle',text:'5-6 min à feu moyen-vif en les roulant'},{name:'Vapeur',text:'6-7 min debout dans une casserole haute'}],
+  four:'200°C', feu:'Moyen-vif', tourner:'En roulant régulièrement',
+  season:{s:'Sel, poivre, citron', r:'Ail, parmesan léger, poivre', m:'Zeste de citron, thym, poivre'},
+  sauces:['Skyr, ail, citron et ciboulette'],
+  pair:['Saumon','Œufs','Poulet','Truite'],
+  dish:{name:'Asperges rôties et œuf mollet', ing:['Asperges','Œuf','Citron'], steps:['Rôtir les asperges au four','Cuire un œuf mollet 6 min','Servir avec un filet de citron'], time:'15 min'},
+  mistakes:['Ne pas casser le talon fibreux','Trop cuire (elles deviennent molles)'],
+  nutr:{kcal:20, fibres:'2,1 g', micro:'Folates, vitamine K'}},
+
+{id:'champignons', n:'Champignons', icon:'🍄', tags:['poele','rapide','facile','faiblecal'], prep:5, cook:8, diff:'Facile',
+  prepInfo:{laver:'Essuyer plutôt que tremper', eplucher:false, couper:'En lamelles ou en quatre', decongeler:false, egoutter:false, secher:true},
+  method:{name:'Poêle', steps:['Chauffer la poêle à feu vif','Ajouter les champignons sans huile au début','Les laisser rendre leur eau (environ 4 min)','Faire évaporer complètement cette eau (environ 4 min)','Ajouter ensuite ail, persil et une petite quantité d\'huile','Assaisonner en fin de cuisson']},
+  other:[{name:'Four',text:'18 min à 200°C pour des champignons farcis ou entiers'}],
+  four:'200°C', feu:'Vif', tourner:'En remuant',
+  season:{s:'Ail, persil, poivre', r:'Thym, ail, poivre', m:'Paprika fumé, ail, citron'},
+  sauces:['Fromage blanc, moutarde et poivre'],
+  pair:['Steak haché 5%','Œufs','Riz','Poulet'],
+  dish:{name:'Champignons à l\'ail et persil', ing:['Champignons','Ail','Persil'], steps:['Saisir les champignons à sec jusqu\'à évaporation','Ajouter ail et persil','Terminer avec un filet d\'huile'], time:'10 min'},
+  mistakes:['Ajouter l\'huile trop tôt (ils l\'absorbent avant de rendre l\'eau)','Surcharger la poêle (ils cuisent à l\'étouffée au lieu de dorer)'],
+  nutr:{kcal:22, fibres:'1 g', micro:'Vitamines B, potassium'}},
+
+{id:'courgettes', n:'Courgettes', icon:'🥒', tags:['poele','four','rapide','facile'], prep:5, cook:10, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:'En rondelles ou en demi-lunes régulières', decongeler:false, egoutter:false, secher:true},
+  method:{name:'Poêle', steps:['Couper en rondelles régulières','Chauffer la poêle à feu vif','Ajouter un filet d\'huile mesuré','Saisir 8-10 min sans trop remuer pour qu\'elles dorent','Retourner à mi-cuisson','Assaisonner en fin de cuisson pour éviter qu\'elles rendent trop d\'eau']},
+  other:[{name:'Four',text:'18 min à 200°C en tranches, sur papier cuisson'},{name:'Airfryer',text:'12 min à 190°C'}],
+  four:'200°C', feu:'Vif', tourner:'À mi-cuisson',
+  season:{s:'Ail, poivre, basilic', r:'Paprika fumé, ail, citron', m:'Menthe, ail, huile d\'olive'},
+  sauces:['Skyr, ail, citron et ciboulette'],
+  pair:['Poulet','Steak haché 5%','Riz','Œufs'],
+  dish:{name:'Courgettes poêlées et poulet', ing:['Courgettes','Poulet','Ail','Basilic'], steps:['Saisir les courgettes','Poêler le poulet à part','Mélanger avec ail et basilic'], time:'18 min'},
+  mistakes:['Saler trop tôt (elles rendent beaucoup d\'eau)','Trop remuer en poêle (elles ne dorent pas)'],
+  nutr:{kcal:17, fibres:'1 g', micro:'Potassium'}},
+
+{id:'aubergines', n:'Aubergines', icon:'🍆', tags:['four','facile'], prep:8, cook:25, diff:'Moyen',
+  prepInfo:{laver:true, eplucher:'Facultatif selon la recette', couper:'En tranches ou en dés réguliers', decongeler:false, egoutter:false, secher:'Saler et laisser dégorger 10 min si nécessaire'},
+  method:{name:'Four', steps:['Couper en tranches ou en dés réguliers','Saler légèrement si besoin et laisser dégorger','Sécher avec du papier absorbant','Vaporiser d\'huile en spray ou avec un pinceau (huile mesurée)','Étaler sans superposer sur la plaque','Cuire 22-25 min à 210°C en retournant à mi-cuisson']},
+  other:[{name:'Airfryer',text:'15 min à 190°C, très efficace pour limiter l\'huile'},{name:'Poêle',text:'À éviter en priorité : elle absorbe énormément d\'huile'}],
+  four:'210°C', feu:'—', tourner:'À mi-cuisson',
+  season:{s:'Sel, poivre, ail', r:'Cumin, paprika, ail', m:'Tomate, ail, origan'},
+  sauces:['Skyr, ail et citron'],
+  pair:['Steak haché 5%','Poulet','Riz','Pain complet'],
+  dish:{name:'Aubergines rôties à la tomate', ing:['Aubergine','Tomate','Ail','Cumin'], steps:['Rôtir les aubergines au four','Faire réduire la tomate avec ail et cumin','Napper les aubergines'], time:'30 min'},
+  mistakes:['Mettre trop d\'huile (elle absorbe énormément)','Ne pas sécher avant cuisson','Cuire à feu trop faible (elle devient spongieuse)'],
+  nutr:{kcal:25, fibres:'3 g', micro:'Potassium, antioxydants'}},
+
+{id:'poivrons', n:'Poivrons', icon:'🫑', tags:['four','poele','rapide','facile'], prep:6, cook:10, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:'En lanières régulières, retirer graines et membranes', decongeler:false, egoutter:false, secher:true},
+  method:{name:'Poêle', steps:['Couper en lanières régulières','Chauffer la poêle à feu vif','Ajouter un filet d\'huile mesuré','Saisir 8-10 min en remuant de temps en temps','Assaisonner en fin de cuisson','Vérifier qu\'ils sont légèrement fondants et colorés']},
+  other:[{name:'Four',text:'20 min à 200°C pour un goût plus fumé'}],
+  four:'200°C', feu:'Vif', tourner:'En remuant',
+  season:{s:'Ail, poivre, origan', r:'Paprika fumé, ail, cumin', m:'Ail, huile d\'olive, herbes de Provence'},
+  sauces:['Sauce soja réduite en sel et citron'],
+  pair:['Poulet','Œufs','Riz','Wrap complet'],
+  dish:{name:'Poivrons poêlés et œufs brouillés', ing:['Poivrons','Œufs','Ail'], steps:['Saisir les poivrons jusqu\'à ce qu\'ils soient fondants','Ajouter les œufs battus','Mélanger jusqu\'à cuisson désirée'], time:'15 min'},
+  mistakes:['Les couper trop épais (cuisson inégale)','Cuire à feu trop doux (ils deviennent pâteux sans dorer)'],
+  nutr:{kcal:31, fibres:'2,1 g', micro:'Vitamine C'}},
+
+{id:'betteraves', n:'Betteraves', icon:'🔴', tags:['sanscuisson','tresrapide','facile'], prep:3, cook:0, diff:'Facile',
+  prepInfo:{laver:false, eplucher:false, couper:'En dés ou en tranches', decongeler:false, egoutter:'Bien égoutter si sous vide', secher:false},
+  method:{name:'Déjà cuites sous vide', steps:['Acheter des betteraves déjà cuites sous vide (le plus simple)','Égoutter le jus si nécessaire','Couper en dés ou en tranches','Assaisonner directement, aucune cuisson requise']},
+  other:[{name:'Four (crues)',text:'45 min à 200°C enveloppées de papier alu si tu pars de betteraves crues'}],
+  four:'—', feu:'—', tourner:'—',
+  season:{s:'Sel, poivre, vinaigre d\'alcool', r:'Cumin, moutarde, poivre', m:'Citron, ail, huile d\'olive'},
+  sauces:['Cottage cheese et poivre'],
+  pair:['Œufs','Thon','Roquette','Fromage frais allégé'],
+  dish:{name:'Betterave, thon et moutarde', ing:['Betterave cuite', 'Thon', 'Moutarde'], steps:['Couper la betterave en dés','Émietter le thon','Assaisonner avec moutarde et vinaigre'], time:'5 min'},
+  mistakes:['Ne pas égoutter le jus avant de mélanger','Trop assaisonner (le goût sucré se perd)'],
+  nutr:{kcal:44, fibres:'2 g', micro:'Folates, manganèse'}},
+
+{id:'carottes', n:'Carottes', icon:'🥕', tags:['four','vapeur','facile'], prep:6, cook:20, diff:'Facile',
+  prepInfo:{laver:true, eplucher:true, couper:'En bâtonnets ou en rondelles régulières', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Four', steps:['Éplucher et couper en bâtonnets réguliers','Assaisonner avec huile mesurée, sel, épices','Étaler sur la plaque sans superposer','Cuire 20 min à 200°C','Retourner à mi-cuisson','Vérifier que les bords sont légèrement caramélisés']},
+  other:[{name:'Vapeur',text:'12-15 min selon l\'épaisseur'},{name:'Cru',text:'En bâtonnets pour dips ou salades'}],
+  four:'200°C', feu:'—', tourner:'À mi-cuisson',
+  season:{s:'Sel, poivre, thym', r:'Cumin, miel léger, ail', m:'Ras el hanout, citron, coriandre'},
+  sauces:['Skyr, ail et citron'],
+  pair:['Poulet','Steak haché 5%','Riz','Pommes de terre'],
+  dish:{name:'Carottes rôties au cumin', ing:['Carottes','Cumin','Ail'], steps:['Couper les carottes en bâtonnets','Assaisonner au cumin','Rôtir 20 min au four'], time:'25 min'},
+  mistakes:['Les couper de tailles inégales (cuisson irrégulière)','Surcharger la plaque'],
+  nutr:{kcal:41, fibres:'2,8 g', micro:'Vitamine A (bêta-carotène)'}},
+
+{id:'poireaux', n:'Poireaux', icon:'🥬', tags:['poele','facile'], prep:8, cook:15, diff:'Facile',
+  prepInfo:{laver:'Fendre en deux et bien rincer entre les feuilles, ils cachent de la terre', eplucher:false, couper:'En rondelles ou en tronçons', decongeler:false, egoutter:true, secher:false},
+  method:{name:'Fondue légère à la poêle', steps:['Laver soigneusement entre les feuilles','Couper en rondelles','Mettre dans une poêle avec un peu d\'eau','Cuire à feu doux à couvert environ 15 minutes','Laisser fondre doucement sans dorer','Assaisonner avec sel, poivre et fromage frais allégé en option']},
+  other:[{name:'Vapeur',text:'10 min en tronçons'},{name:'Four',text:'20 min à 190°C coupés en deux, avec un filet d\'huile'}],
+  four:'190°C', feu:'Doux', tourner:'En remuant de temps en temps',
+  season:{s:'Sel, poivre', r:'Muscade, ail, poivre', m:'Citron, ail, herbes de Provence'},
+  sauces:['Fromage frais allégé détendu avec un peu d\'eau'],
+  pair:['Poulet','Saumon','Pommes de terre','Œufs'],
+  dish:{name:'Fondue de poireaux et saumon', ing:['Poireaux','Saumon','Fromage frais allégé'], steps:['Faire fondre les poireaux à feu doux','Ajouter le fromage frais','Poêler le saumon à part et servir ensemble'], time:'20 min'},
+  mistakes:['Mal laver entre les feuilles (sable qui reste)','Cuire à feu trop vif (ils dorent au lieu de fondre)'],
+  nutr:{kcal:61, fibres:'1,8 g', micro:'Vitamine K'}},
+
+{id:'endives', n:'Endives', icon:'🥬', tags:['poele','four','sanscuisson','rapide','facile'], prep:4, cook:12, diff:'Facile',
+  prepInfo:{laver:true, eplucher:'Retirer le cône amer à la base', couper:'En deux ou effeuillées', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Poêle', steps:['Couper en deux dans la longueur','Retirer le cône amer à la base','Chauffer la poêle avec un filet d\'huile','Saisir face coupée 5-6 min jusqu\'à coloration','Retourner et cuire 5-6 min de l\'autre côté','Assaisonner en fin de cuisson']},
+  other:[{name:'Cru',text:'Effeuillée en salade, légèrement amère et croquante'},{name:'Four',text:'20 min à 190°C avec un filet de miel léger'}],
+  four:'190°C', feu:'Moyen', tourner:'À mi-cuisson',
+  season:{s:'Sel, poivre, citron', r:'Miel léger, moutarde, poivre', m:'Orange, thym, poivre'},
+  sauces:['Fromage blanc, moutarde et poivre'],
+  pair:['Poulet','Saumon','Truite','Roquette'],
+  dish:{name:'Endives caramélisées et poulet', ing:['Endives','Poulet','Miel léger'], steps:['Saisir les endives jusqu\'à coloration','Ajouter un filet de miel en fin de cuisson','Servir avec le poulet poêlé'], time:'20 min'},
+  mistakes:['Ne pas retirer le cône amer','Trop cuire (elles deviennent très amères)'],
+  nutr:{kcal:17, fibres:'3,1 g', micro:'Folates'}},
+
+{id:'fenouil', n:'Fenouil', icon:'🌿', tags:['four','poele','sanscuisson','facile'], prep:6, cook:20, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:'En quartiers réguliers, garder une partie du cœur pour la tenue', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Four', steps:['Couper en quartiers réguliers','Assaisonner avec huile mesurée, sel, poivre','Étaler sur la plaque','Cuire 20 min à 200°C','Retourner à mi-cuisson','Vérifier que les bords sont dorés et le cœur tendre']},
+  other:[{name:'Cru',text:'Émincé finement en salade, très croquant'},{name:'Poêle',text:'12 min à feu moyen en tranches, en remuant'}],
+  four:'200°C', feu:'—', tourner:'À mi-cuisson',
+  season:{s:'Sel, poivre', r:'Fenouil en graines, ail, poivre', m:'Zeste d\'orange, thym, poivre'},
+  sauces:['Skyr, citron et ciboulette'],
+  pair:['Poisson blanc','Saumon','Poulet','Riz'],
+  dish:{name:'Fenouil rôti et colin', ing:['Fenouil','Colin','Citron'], steps:['Rôtir le fenouil au four','Poêler le colin','Servir avec un filet de citron'], time:'25 min'},
+  mistakes:['Le couper trop fin pour une cuisson au four (il brûle)','Oublier de garder le cœur (les quartiers se défont)'],
+  nutr:{kcal:31, fibres:'3,1 g', micro:'Vitamine C, potassium'}},
+
+{id:'tomates', n:'Tomates', icon:'🍅', tags:['sanscuisson','four','tresrapide','facile'], prep:3, cook:0, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:'En quartiers ou en tranches', decongeler:false, egoutter:false, secher:false},
+  method:{name:'Cru', steps:['Laver la tomate','Couper en tranches ou en quartiers','Assaisonner directement, aucune cuisson requise','Servir immédiatement pour garder la texture']},
+  other:[{name:'Four',text:'15 min à 190°C coupées en deux, pour concentrer le goût'},{name:'Poêle',text:'5 min à feu vif pour une sauce rapide'}],
+  four:'190°C', feu:'Vif', tourner:'—',
+  season:{s:'Sel, poivre, basilic', r:'Ail, origan, poivre', m:'Huile d\'olive, ail, basilic frais'},
+  sauces:['Vinaigre balsamique léger'],
+  pair:['Œufs','Poulet','Pain complet','Wrap complet'],
+  dish:{name:'Tomates rôties et œufs', ing:['Tomates','Œufs','Ail','Basilic'], steps:['Rôtir les tomates coupées en deux','Cuire les œufs au plat','Servir ensemble avec basilic'], time:'18 min'},
+  mistakes:['Les mettre au réfrigérateur (elles perdent leur goût)','Trop les cuire au four (elles perdent leur texture)'],
+  nutr:{kcal:18, fibres:'1,2 g', micro:'Lycopène, vitamine C'}},
+
+{id:'tomates-cerises', n:'Tomates cerises', icon:'🍅', tags:['sanscuisson','four','tresrapide','facile'], prep:2, cook:0, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:'En deux ou entières', decongeler:false, egoutter:false, secher:false},
+  method:{name:'Cru', steps:['Laver les tomates cerises','Couper en deux si besoin','Assaisonner directement','Servir immédiatement']},
+  other:[{name:'Four',text:'10 min à 190°C entières, elles éclatent légèrement et concentrent leur goût'},{name:'Poêle',text:'4-5 min à feu vif en les faisant rouler'}],
+  four:'190°C', feu:'Vif', tourner:'En remuant',
+  season:{s:'Sel, poivre, basilic', r:'Ail, origan', m:'Huile d\'olive, ail, thym'},
+  sauces:['Skyr, ail et citron'],
+  pair:['Salade romaine','Poulet','Wrap complet','Œufs'],
+  dish:{name:'Tomates cerises rôties en accompagnement', ing:['Tomates cerises','Ail','Thym'], steps:['Rôtir les tomates entières','Ajouter ail et thym en fin de cuisson'], time:'12 min'},
+  mistakes:['Les cuire à feu trop vif entières sans les piquer (elles éclatent trop fort)'],
+  nutr:{kcal:18, fibres:'1,2 g', micro:'Lycopène'}},
+
+{id:'concombre', n:'Concombre', icon:'🥒', tags:['sanscuisson','tresrapide','facile','faiblecal'], prep:4, cook:0, diff:'Facile',
+  prepInfo:{laver:true, eplucher:'Facultatif, selon le goût', couper:'En rondelles ou en dés', decongeler:false, egoutter:'Saler et égoutter si utilisé en sauce', secher:false},
+  method:{name:'Cru', steps:['Laver, éplucher si besoin','Couper en rondelles ou en dés','Assaisonner directement','Servir frais, aucune cuisson']},
+  other:[],
+  four:'—', feu:'—', tourner:'—',
+  season:{s:'Sel, poivre, vinaigre', r:'Aneth, ail, citron', m:'Menthe, citron, huile d\'olive'},
+  sauces:['Skyr, ail, citron et ciboulette'],
+  pair:['Saumon fumé','Salade romaine','Wrap complet','Œufs'],
+  dish:{name:'Concombre au skyr et aneth', ing:['Concombre','Skyr','Aneth'], steps:['Couper le concombre en rondelles','Mélanger avec le skyr et l\'aneth','Servir frais'], time:'5 min'},
+  mistakes:['Ne pas égoutter s\'il est mélangé à une sauce (tout devient liquide)'],
+  nutr:{kcal:15, fibres:'0,5 g', micro:'Eau, potassium'}},
+
+{id:'salade-romaine', n:'Salade romaine', icon:'🥬', tags:['sanscuisson','tresrapide','facile'], prep:5, cook:0, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:'En lanières ou en feuilles', decongeler:false, egoutter:true, secher:'Essorer soigneusement'},
+  method:{name:'Cru', steps:['Laver et essorer soigneusement','Couper en lanières','Assaisonner juste avant de servir','Mélanger délicatement']},
+  other:[],
+  four:'—', feu:'—', tourner:'—',
+  season:{s:'Sel, poivre, citron', r:'Moutarde, ail, vinaigre', m:'Huile d\'olive, ail, herbes de Provence'},
+  sauces:['Fromage blanc, moutarde et poivre'],
+  pair:['Poulet','Œufs','Thon','Pain complet'],
+  dish:{name:'Salade romaine, poulet et œuf', ing:['Salade romaine','Poulet','Œuf dur'], steps:['Essorer la salade','Ajouter le poulet grillé et l\'œuf dur','Assaisonner juste avant de servir'], time:'10 min'},
+  mistakes:['Assaisonner trop tôt (elle ramollit)','Mal l\'essorer (la sauce n\'accroche pas)'],
+  nutr:{kcal:17, fibres:'2,1 g', micro:'Vitamine A, K'}},
+
+{id:'mache', n:'Mâche', icon:'🌿', tags:['sanscuisson','tresrapide','facile'], prep:3, cook:0, diff:'Facile',
+  prepInfo:{laver:'Plusieurs eaux, elle garde souvent du sable', eplucher:false, couper:false, decongeler:false, egoutter:true, secher:true},
+  method:{name:'Cru', steps:['Laver soigneusement en plusieurs eaux','Bien égoutter et sécher','Assaisonner juste avant de servir']},
+  other:[],
+  four:'—', feu:'—', tourner:'—',
+  season:{s:'Sel, poivre, vinaigre', r:'Noix, moutarde, ail', m:'Huile d\'olive, citron, ail'},
+  sauces:['Fromage blanc et moutarde'],
+  pair:['Betterave','Œufs','Saumon fumé','Noix'],
+  dish:{name:'Mâche, betterave et œuf', ing:['Mâche','Betterave cuite','Œuf dur'], steps:['Disposer la mâche','Ajouter betterave en dés et œuf dur','Assaisonner'], time:'8 min'},
+  mistakes:['Mal la laver (reste sableuse)'],
+  nutr:{kcal:21, fibres:'1,7 g', micro:'Vitamine C, oméga-3 végétal'}},
+
+{id:'roquette', n:'Roquette', icon:'🌿', tags:['sanscuisson','tresrapide','facile'], prep:2, cook:0, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:false, decongeler:false, egoutter:true, secher:true},
+  method:{name:'Cru', steps:['Laver et essorer','Assaisonner juste avant de servir, elle flétrit vite']},
+  other:[{name:'Poêle (juste flétrie)',text:'30 secondes à feu vif en fin de cuisson d\'un plat, pour l\'ajouter sur des pâtes ou une pizza'}],
+  four:'—', feu:'—', tourner:'—',
+  season:{s:'Sel, poivre, citron', r:'Parmesan léger, poivre', m:'Huile d\'olive, citron, ail'},
+  sauces:['Skyr, citron et poivre'],
+  pair:['Betterave','Saumon','Poulet','Wrap complet'],
+  dish:{name:'Roquette, betterave et fromage frais', ing:['Roquette','Betterave','Fromage frais allégé'], steps:['Disposer la roquette','Ajouter betterave en dés','Ajouter le fromage frais et assaisonner'], time:'6 min'},
+  mistakes:['L\'assaisonner trop tôt (elle flétrit et devient amère)'],
+  nutr:{kcal:25, fibres:'1,6 g', micro:'Vitamine K, calcium'}},
+
+{id:'cresson', n:'Cresson', icon:'🌿', tags:['sanscuisson','tresrapide','facile'], prep:2, cook:0, diff:'Facile',
+  prepInfo:{laver:'Plusieurs eaux', eplucher:false, couper:'Retirer les tiges les plus dures', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Cru', steps:['Laver soigneusement','Retirer les tiges les plus dures','Assaisonner juste avant de servir']},
+  other:[{name:'Poêle (velouté rapide)',text:'2 min à feu doux avec un peu d\'eau si tu veux le cuire'}],
+  four:'—', feu:'—', tourner:'—',
+  season:{s:'Sel, poivre, citron', r:'Moutarde, ail, vinaigre', m:'Huile d\'olive, citron, ail'},
+  sauces:['Fromage blanc et citron'],
+  pair:['Saumon','Œufs','Truite','Pain complet'],
+  dish:{name:'Cresson et saumon fumé', ing:['Cresson','Saumon fumé','Citron'], steps:['Disposer le cresson','Ajouter le saumon fumé','Arroser de citron'], time:'6 min'},
+  mistakes:['Garder les tiges dures (texture désagréable)'],
+  nutr:{kcal:11, fibres:'0,5 g', micro:'Vitamine K, C'}},
+
+{id:'radis', n:'Radis', icon:'🔴', tags:['sanscuisson','tresrapide','facile'], prep:4, cook:0, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:'En rondelles ou coupés en deux', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Cru', steps:['Laver et équeuter','Couper en rondelles ou en deux','Assaisonner directement']},
+  other:[{name:'Poêle (fondants)',text:'6-7 min à feu moyen avec un peu de beurre ou d\'huile, ils perdent leur piquant'}],
+  four:'—', feu:'Moyen', tourner:'En remuant',
+  season:{s:'Sel, beurre léger', r:'Poivre, ciboulette', m:'Citron, ail, herbes'},
+  sauces:['Fromage blanc, ciboulette'],
+  pair:['Pain complet','Œufs','Salade romaine','Radis en dips'],
+  dish:{name:'Radis croquants et fromage frais', ing:['Radis','Fromage frais allégé','Ciboulette'], steps:['Couper les radis en deux','Tartiner de fromage frais','Ajouter ciboulette et un peu de sel'], time:'5 min'},
+  mistakes:['Trop les cuire (ils perdent leur croquant caractéristique)'],
+  nutr:{kcal:16, fibres:'1,6 g', micro:'Vitamine C'}},
+
+{id:'celeri-branche', n:'Céleri branche', icon:'🌿', tags:['sanscuisson','poele','rapide','facile'], prep:4, cook:0, diff:'Facile',
+  prepInfo:{laver:true, eplucher:'Retirer les fils si nécessaire', couper:'En tronçons ou en bâtonnets', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Cru', steps:['Laver et effiler si nécessaire','Couper en bâtonnets','Assaisonner directement, en dips ou en salade']},
+  other:[{name:'Poêle',text:'6-8 min à feu moyen en tronçons, avec ail'}],
+  four:'—', feu:'Moyen', tourner:'En remuant',
+  season:{s:'Sel, poivre', r:'Ail, poivre', m:'Citron, ail, herbes'},
+  sauces:['Fromage blanc et moutarde'],
+  pair:['Poulet','Thon','Pommes de terre','Wrap complet'],
+  dish:{name:'Céleri poêlé à l\'ail', ing:['Céleri branche','Ail','Poivre'], steps:['Couper en tronçons','Poêler avec ail','Assaisonner en fin de cuisson'], time:'10 min'},
+  mistakes:['Garder les fils (texture filandreuse désagréable)'],
+  nutr:{kcal:16, fibres:'1,6 g', micro:'Vitamine K'}},
+
+{id:'kale', n:'Chou kale', icon:'🥬', tags:['poele','four','sanscuisson','facile'], prep:6, cook:5, diff:'Facile',
+  prepInfo:{laver:true, eplucher:false, couper:'Retirer la côte centrale dure, émincer les feuilles', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Poêle', steps:['Retirer la côte centrale dure','Émincer les feuilles','Chauffer la poêle avec un filet d\'huile','Masser légèrement les feuilles en cuisant pour les attendrir','Cuire 4-5 min jusqu\'à ce qu\'elles réduisent','Assaisonner en fin de cuisson']},
+  other:[{name:'Four (chips de kale)',text:'12 min à 160°C avec un filet d\'huile mesuré, surveiller pour éviter que ça brûle'},{name:'Cru',text:'Massé avec un peu de citron pour l\'attendrir en salade'}],
+  four:'160°C', feu:'Moyen', tourner:'En remuant',
+  season:{s:'Sel, poivre, ail', r:'Paprika fumé, ail, citron', m:'Citron, ail, huile d\'olive'},
+  sauces:['Skyr, ail et citron'],
+  pair:['Poulet','Saumon','Riz','Œufs'],
+  dish:{name:'Kale poêlé et saumon', ing:['Kale','Saumon','Ail','Citron'], steps:['Faire tomber le kale en poêle','Poêler le saumon à part','Servir avec un filet de citron'], time:'15 min'},
+  mistakes:['Ne pas retirer la côte centrale (trop dure et amère)','Cuire les chips trop longtemps (elles brûlent vite)'],
+  nutr:{kcal:49, fibres:'3,6 g', micro:'Vitamine K, A, C'}},
+
+{id:'chou-rouge', n:'Chou rouge', icon:'🟣', tags:['sanscuisson','poele','facile'], prep:8, cook:19, diff:'Facile',
+  prepInfo:{laver:true, eplucher:'Retirer les premières feuilles', couper:'Émincer finement', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Poêle', steps:['Émincer finement le chou','Chauffer la poêle avec un filet d\'huile','Faire revenir 3-4 min à feu vif','Ajouter un peu de vinaigre','Baisser le feu et laisser fondre 15 min à couvert','Assaisonner en fin de cuisson']},
+  other:[{name:'Cru',text:'Émincé très finement en salade avec vinaigrette'}],
+  four:'—', feu:'Vif puis doux', tourner:'En remuant régulièrement',
+  season:{s:'Sel, poivre, vinaigre', r:'Cumin, ail, poivre', m:'Vinaigre balsamique, ail, poivre'},
+  sauces:['Vinaigre d\'alcool et moutarde'],
+  pair:['Steak haché 5%','Poulet','Pommes de terre','Pain complet'],
+  dish:{name:'Chou rouge braisé et steak', ing:['Chou rouge','Steak haché 5%','Vinaigre'], steps:['Faire fondre le chou avec un peu de vinaigre','Poêler le steak à part','Servir ensemble'], time:'25 min'},
+  mistakes:['Le cuire à feu trop vif tout du long (il attache)'],
+  nutr:{kcal:31, fibres:'2,1 g', micro:'Vitamine C'}},
+
+{id:'chou-blanc', n:'Chou blanc', icon:'⚪', tags:['sanscuisson','poele','facile'], prep:8, cook:15, diff:'Facile',
+  prepInfo:{laver:true, eplucher:'Retirer les premières feuilles', couper:'Émincer finement', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Poêle', steps:['Émincer finement le chou','Chauffer la poêle avec un filet d\'huile','Faire revenir à feu moyen','Laisser fondre 12-15 min en remuant','Assaisonner en fin de cuisson']},
+  other:[{name:'Cru',text:'En salade de chou finement émincé avec une sauce légère'}],
+  four:'—', feu:'Moyen', tourner:'En remuant régulièrement',
+  season:{s:'Sel, poivre', r:'Cumin, ail, poivre', m:'Vinaigre, ail, herbes'},
+  sauces:['Fromage blanc, moutarde et poivre'],
+  pair:['Poulet','Steak haché 5%','Pommes de terre','Œufs'],
+  dish:{name:'Chou blanc fondant et poulet', ing:['Chou blanc','Poulet','Ail'], steps:['Faire fondre le chou en poêle','Poêler le poulet à part','Mélanger et assaisonner'], time:'20 min'},
+  mistakes:['Le cuire trop vite à feu fort (il devient amer)'],
+  nutr:{kcal:25, fibres:'2,5 g', micro:'Vitamine C'}},
+
+{id:'navets', n:'Navets', icon:'⚪', tags:['four','vapeur','facile'], prep:6, cook:20, diff:'Facile',
+  prepInfo:{laver:true, eplucher:true, couper:'En quartiers ou en dés réguliers', decongeler:false, egoutter:true, secher:true},
+  method:{name:'Four', steps:['Éplucher et couper en quartiers réguliers','Assaisonner avec huile mesurée, sel, poivre','Étaler sur la plaque','Cuire 20 min à 200°C en retournant à mi-cuisson','Vérifier que les bords sont dorés']},
+  other:[{name:'Vapeur',text:'15 min pour une texture fondante et douce'}],
+  four:'200°C', feu:'—', tourner:'À mi-cuisson',
+  season:{s:'Sel, poivre, thym', r:'Cumin, ail, poivre', m:'Miel léger, thym, poivre'},
+  sauces:['Skyr, ail et citron'],
+  pair:['Poulet','Steak haché 5%','Riz','Pommes de terre'],
+  dish:{name:'Navets rôtis et poulet', ing:['Navets','Poulet','Thym'], steps:['Rôtir les navets au four','Poêler le poulet','Servir ensemble avec thym'], time:'25 min'},
+  mistakes:['Ne pas les éplucher (peau amère)','Les couper trop gros (cuisson trop longue)'],
+  nutr:{kcal:28, fibres:'1,8 g', micro:'Vitamine C'}},
+
+{id:'butternut', n:'Courge butternut', icon:'🎃', tags:['four','vapeur','rassasiant','facile'], prep:10, cook:30, diff:'Moyen',
+  prepInfo:{laver:true, eplucher:true, couper:'En dés réguliers, retirer les graines', decongeler:false, egoutter:false, secher:true},
+  method:{name:'Four', steps:['Éplucher et retirer les graines','Couper en dés réguliers','Assaisonner avec huile mesurée, sel, épices','Étaler sur la plaque sans superposer','Cuire 28-30 min à 200°C en retournant à mi-cuisson','Vérifier que la pointe de couteau entre facilement']},
+  other:[{name:'Vapeur',text:'18-20 min en dés'}],
+  four:'200°C', feu:'—', tourner:'À mi-cuisson',
+  season:{s:'Sel, poivre, thym', r:'Cumin, paprika, ail', m:'Cannelle, cumin, poivre'},
+  sauces:['Skyr, ail et citron'],
+  pair:['Poulet','Riz','Œufs','Steak haché 5%'],
+  dish:{name:'Butternut rôtie au cumin', ing:['Butternut','Cumin','Ail'], steps:['Couper la butternut en dés','Assaisonner au cumin','Rôtir 30 min au four'], time:'40 min'},
+  mistakes:['Couper les dés trop gros (cuisson inégale)','Ne pas retirer toutes les graines'],
+  nutr:{kcal:45, fibres:'2 g', micro:'Bêta-carotène'}},
+
+{id:'potimarron', n:'Potimarron', icon:'🎃', tags:['four','rassasiant','facile'], prep:8, cook:28, diff:'Facile',
+  prepInfo:{laver:true, eplucher:'Pas nécessaire, la peau se mange une fois cuite', couper:'En quartiers ou en dés, retirer les graines', decongeler:false, egoutter:false, secher:true},
+  method:{name:'Four', steps:['Retirer les graines','Couper en quartiers ou en dés (peau comprise)','Assaisonner avec huile mesurée, sel, épices','Étaler sur la plaque','Cuire 25-28 min à 200°C','Vérifier que la chair est fondante']},
+  other:[{name:'Vapeur',text:'18 min en dés'}],
+  four:'200°C', feu:'—', tourner:'À mi-cuisson',
+  season:{s:'Sel, poivre, thym', r:'Cumin, ail, paprika', m:'Cannelle, muscade, poivre'},
+  sauces:['Fromage blanc et ciboulette'],
+  pair:['Poulet','Riz','Œufs','Pain complet'],
+  dish:{name:'Potimarron rôti et poulet', ing:['Potimarron','Poulet','Thym'], steps:['Rôtir le potimarron avec la peau','Poêler le poulet','Servir ensemble'], time:'35 min'},
+  mistakes:['Éplucher inutilement (la peau se mange et est riche en fibres)'],
+  nutr:{kcal:40, fibres:'1,6 g', micro:'Bêta-carotène'}},
+
+{id:'artichauts', n:'Artichauts', icon:'🌿', tags:['vapeur','facile'], prep:10, cook:35, diff:'Moyen',
+  prepInfo:{laver:true, eplucher:'Couper la pointe et retirer les feuilles dures externes', couper:'Couper la tige', decongeler:false, egoutter:true, secher:false},
+  method:{name:'Vapeur/eau bouillante', steps:['Couper la tige et la pointe','Retirer les feuilles dures externes','Cuire dans l\'eau bouillante salée ou à la vapeur 30-35 min','Vérifier la cuisson : une feuille se détache facilement','Égoutter tête en bas','Servir avec une sauce légère']},
+  other:[{name:'Cœurs surgelés',text:'8-10 min à la poêle avec ail, bien plus rapide'}],
+  four:'—', feu:'Moyen', tourner:'—',
+  season:{s:'Sel, poivre, citron', r:'Ail, poivre', m:'Citron, ail, huile d\'olive'},
+  sauces:['Vinaigrette légère moutarde et citron','Skyr, ail et citron'],
+  pair:['Œufs','Poulet','Pain complet','Thon'],
+  dish:{name:'Artichaut vapeur et sauce légère', ing:['Artichaut','Skyr','Citron'], steps:['Cuire l\'artichaut à la vapeur','Préparer la sauce skyr-citron','Effeuiller et tremper'], time:'40 min'},
+  mistakes:['Le cuire dans une casserole en aluminium (il noircit)','Ne pas assez le cuire (feuilles dures)'],
+  nutr:{kcal:47, fibres:'5,4 g', micro:'Potassium, folates'}},
+
+{id:'petits-pois', n:'Petits pois', icon:'🟢', tags:['poele','vapeur','surgele','tresrapide','facile'], prep:2, cook:6, diff:'Facile',
+  prepInfo:{laver:false, eplucher:false, couper:false, decongeler:'Pas nécessaire s\'ils sont surgelés, direct en poêle ou vapeur', egoutter:true, secher:false},
+  method:{name:'Poêle', steps:['Mettre les petits pois surgelés directement dans une poêle avec un peu d\'eau','Cuire à feu moyen 5-6 min','Égoutter l\'excès d\'eau','Ajouter ail, menthe ou herbes','Assaisonner en fin de cuisson']},
+  other:[{name:'Vapeur',text:'5-6 min, garde bien la couleur et le croquant'}],
+  four:'—', feu:'Moyen', tourner:'En remuant',
+  season:{s:'Sel, poivre, menthe', r:'Ail, poivre', m:'Menthe, citron, huile d\'olive'},
+  sauces:['Fromage blanc et menthe'],
+  pair:['Poulet','Riz','Saumon','Œufs'],
+  dish:{name:'Petits pois à la menthe et poulet', ing:['Petits pois','Poulet','Menthe'], steps:['Cuire les petits pois avec un peu d\'eau','Ajouter la menthe fraîche','Servir avec le poulet poêlé'], time:'15 min'},
+  mistakes:['Trop les cuire (ils perdent leur couleur et deviennent farineux)'],
+  nutr:{kcal:81, fibres:'5,5 g', micro:'Protéines végétales, vitamine K'}},
+
+{id:'mais', n:'Maïs', icon:'🌽', tags:['poele','vapeur','surgele','tresrapide','facile'], prep:2, cook:8, diff:'Facile',
+  prepInfo:{laver:false, eplucher:'Si en épi, retirer les feuilles et les barbes', couper:false, decongeler:'Pas nécessaire si en grains surgelés', egoutter:true, secher:false},
+  method:{name:'Poêle', steps:['Mettre les grains de maïs directement en poêle','Cuire à feu vif 6-8 min pour développer un léger croustillant','Ajouter épices en fin de cuisson','Assaisonner']},
+  other:[{name:'Épi entier vapeur',text:'10-12 min pour un épi entier'}],
+  four:'—', feu:'Vif', tourner:'En remuant',
+  season:{s:'Sel, poivre, beurre léger', r:'Paprika fumé, ail, citron vert', m:'Piment doux, citron vert, coriandre'},
+  sauces:['Skyr et citron vert'],
+  pair:['Poulet','Steak haché 5%','Wrap complet','Salade romaine'],
+  dish:{name:'Maïs poêlé et poulet épicé', ing:['Maïs','Poulet','Paprika'], steps:['Saisir le maïs jusqu\'à léger croustillant','Poêler le poulet au paprika','Mélanger et servir'], time:'15 min'},
+  mistakes:['Le cuire à feu trop doux (il ne développe pas de croustillant)'],
+  nutr:{kcal:86, fibres:'2,4 g', micro:'Glucides complexes, vitamine B'}},
+
+{id:'oignons', n:'Oignons', icon:'🧅', tags:['poele','four','facile'], prep:4, cook:15, diff:'Facile',
+  prepInfo:{laver:false, eplucher:true, couper:'En lamelles ou en dés selon l\'usage', decongeler:false, egoutter:false, secher:false},
+  method:{name:'Poêle', steps:['Éplucher et émincer','Chauffer la poêle avec un filet d\'huile','Faire revenir à feu moyen','Laisser fondre 12-15 min en remuant régulièrement','Assaisonner en fin de cuisson pour un goût légèrement caramélisé']},
+  other:[{name:'Four',text:'25 min à 190°C entiers, enveloppés dans du papier cuisson'}],
+  four:'190°C', feu:'Moyen', tourner:'En remuant régulièrement',
+  season:{s:'Sel, poivre', r:'Thym, ail, poivre', m:'Cumin, paprika, poivre'},
+  sauces:[],
+  pair:['Steak haché 5%','Poulet','Riz','Œufs'],
+  dish:{name:'Oignons fondus et steak', ing:['Oignon','Steak haché 5%','Thym'], steps:['Faire fondre les oignons doucement','Poêler le steak','Servir ensemble avec thym'], time:'20 min'},
+  mistakes:['Cuire à feu trop vif (ils brûlent au lieu de caraméliser)','Ne pas assez remuer (ils attachent)'],
+  nutr:{kcal:40, fibres:'1,7 g', micro:'Quercétine, vitamine C'}},
+
+{id:'ail', n:'Ail', icon:'🧄', tags:['poele','four','tresrapide','facile'], prep:2, cook:1, diff:'Facile',
+  prepInfo:{laver:false, eplucher:true, couper:'Écrasé, émincé ou haché selon l\'usage', decongeler:false, egoutter:false, secher:false},
+  method:{name:'Poêle', steps:['Éplucher et émincer ou écraser','Ajouter en fin de cuisson d\'un plat, jamais en tout début à feu vif','Cuire 30 secondes à 1 min en remuant','Retirer du feu dès qu\'il embaume, pour éviter qu\'il brûle et devienne amer']},
+  other:[{name:'Four (ail confit)',text:'35 min à 180°C en tête entière avec un filet d\'huile, pour une pâte douce'}],
+  four:'180°C', feu:'Doux à moyen', tourner:'En remuant',
+  season:{s:'Sel, poivre', r:'Persil, citron', m:'Huile d\'olive, thym'},
+  sauces:[],
+  pair:['Presque tous les légumes de ce guide','Poulet','Poisson','Pommes de terre'],
+  dish:{name:'Ail confit tartinable', ing:['Tête d\'ail','Huile mesurée','Thym'], steps:['Couper le haut de la tête d\'ail','Arroser d\'un filet d\'huile et de thym','Envelopper et cuire 35 min au four'], time:'40 min'},
+  mistakes:['Le cuire à feu vif dès le début (il brûle et devient amer très vite)','Le couper trop tôt à l\'avance (il perd son parfum)'],
+  nutr:{kcal:149, fibres:'2,1 g', micro:'Allicine, manganèse'}},
+];
+
+const FECULENTS = [
+{id:'pommes-de-terre', n:'Pommes de terre', icon:'🥔', tags:['four','facile','rassasiant'], prep:8, cook:35, diff:'Facile',
+  prepInfo:{laver:'Rincer pour retirer la terre', eplucher:'Facultatif selon la recette', couper:'En quartiers ou en dés réguliers', decongeler:false, egoutter:true, secher:'Bien sécher, étape essentielle pour le croustillant'},
+  method:{name:'Four (croustillant)', steps:['Rincer les pommes de terre','Bien sécher — étape clé pour le croustillant','Couper en quartiers réguliers','Ajouter une petite quantité d\'huile mesurée, sel, épices','Étaler sans surcharger la plaque, en une seule couche','Cuire 30-35 min à 210°C, retourner à mi-cuisson']},
+  other:[
+    {name:'Eau', text:'20-25 min à l\'eau frémissante selon la taille, pour une purée ou une salade'},
+    {name:'Écrasées au four', text:'Précuire 15 min à l\'eau, écraser légèrement, puis 20 min au four à 210°C pour un extérieur croustillant'},
+    {name:'Airfryer', text:'20-22 min à 200°C, secouer à mi-cuisson, très peu d\'huile nécessaire'}
+  ],
+  four:'210°C', feu:'—', tourner:'À mi-cuisson',
+  season:{s:'Sel, poivre, romarin', r:'Paprika fumé, ail, poivre', m:'Cumin, ail, citron'},
+  sauces:['Skyr, ail, citron et ciboulette','Fromage blanc et moutarde'],
+  pair:['Poulet','Steak haché 5%','Œufs','Saumon'],
+  dish:{name:'Pommes de terre croustillantes et poulet', ing:['Pommes de terre','Poulet','Ail','Romarin'], steps:['Sécher et assaisonner les pommes de terre','Rôtir 35 min au four','Poêler le poulet et servir ensemble'], time:'45 min'},
+  mistakes:['Ne pas les sécher avant cuisson (elles ne croustillent pas)','Surcharger la plaque du four (elles cuisent à la vapeur)','Mettre trop d\'huile','Ne pas les retourner à mi-cuisson'],
+  nutr:{kcal:77, fibres:'2,2 g', micro:'Potassium, vitamine C'}},
+];
+
+/* ============================================================
+   ÉTAT
+   ============================================================ */
+let favorites = JSON.parse(localStorage.getItem('veg_favs') || '[]');
+let activeFilter = 'tous';
+let showFavOnly = false;
+let searchTerm = '';
+let openCards = new Set();
+
+const FILTERS = [
+  {k:'tous', l:'Tous'},
+  {k:'four', l:'Four'},
+  {k:'poele', l:'Poêle'},
+  {k:'vapeur', l:'Vapeur'},
+  {k:'sanscuisson', l:'Sans cuisson'},
+  {k:'tresrapide', l:'Très rapide'},
+  {k:'surgele', l:'Surgelé'},
+  {k:'faiblecal', l:'Faible en calories'},
+  {k:'rassasiant', l:'Rassasiant'},
+  {k:'facile', l:'Facile à cuisiner'},
+];
+
+/* ============================================================
+   RENDU
+   ============================================================ */
+const chipsEl = document.getElementById('chips');
+FILTERS.forEach(f=>{
+  const b=document.createElement('button');
+  b.className='chip'+(f.k==='tous'?' active':'');
+  b.textContent=f.l;
+  b.dataset.k=f.k;
+  b.onclick=()=>{ activeFilter=f.k; document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); b.classList.add('active'); renderAll(); };
+  chipsEl.appendChild(b);
+});
+
+function matches(v){
+  if(showFavOnly && !favorites.includes(v.id)) return false;
+  if(activeFilter!=='tous' && !v.tags.includes(activeFilter)) return false;
+  if(searchTerm && !v.n.toLowerCase().includes(searchTerm.toLowerCase())) return false;
+  return true;
+}
+
+function prepLine(label, val){
+  if(val===false) return '';
+  const text = (val===true) ? 'Oui' : val;
+  return `<div class="pill"><b>${label} :</b> ${text}</div>`;
+}
+
+function cardHTML(v){
+  const isOpen = openCards.has(v.id);
+  const isFav = favorites.includes(v.id);
+  const otherMethodsHTML = v.other.length ? `
+    <div class="block">
+      <h4>Autres méthodes</h4>
+      <div class="mini-methods">
+        ${v.other.map(o=>`<div class="m"><b>${o.name}</b><p>${o.text}</p></div>`).join('')}
+      </div>
+    </div>` : '';
+
+  const sauceHTML = v.sauces.length ? `
+    <div class="block">
+      <h4>Sauce légère</h4>
+      <div class="pillrow">${v.sauces.map(s=>`<div class="pill">${s}</div>`).join('')}</div>
+    </div>` : '';
+
+  return `
+  <div class="card ${isOpen?'open':''}" data-id="${v.id}">
+    <button class="fav-btn ${isFav?'active':''}" data-fav="${v.id}">${isFav?'♥':'♡'}</button>
+    <div class="blob">${v.icon}</div>
+    <h3>${v.n}</h3>
+    <div class="meta">
+      <span class="tag">⏱ ${v.prep+v.cook} min</span>
+      <span class="tag">${v.method.name}</span>
+      <span class="tag">${v.diff}</span>
+    </div>
+
+    <div class="detail">
+      <div class="detail-inner">
+
+        <div class="block">
+          <h4>Préparation</h4>
+          <div class="pillrow">
+            ${prepLine('Laver', v.prepInfo.laver)}
+            ${prepLine('Éplucher', v.prepInfo.eplucher)}
+            ${prepLine('Couper', v.prepInfo.couper)}
+            ${prepLine('Décongeler', v.prepInfo.decongeler)}
+            ${prepLine('Égoutter', v.prepInfo.egoutter)}
+            ${prepLine('Sécher', v.prepInfo.secher)}
+          </div>
+        </div>
+
+        <div class="block">
+          <h4>Meilleure méthode — ${v.method.name}</h4>
+          <ol class="steps">${v.method.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+        </div>
+
+        ${otherMethodsHTML}
+
+        <div class="block">
+          <h4>Temps &amp; température</h4>
+          <div class="grid2">
+            <div class="statbox"><span>Préparation</span><b>${v.prep} min</b></div>
+            <div class="statbox"><span>Cuisson</span><b>${v.cook} min</b></div>
+            <div class="statbox"><span>Four</span><b>${v.four}</b></div>
+            <div class="statbox"><span>Feu</span><b>${v.feu}</b></div>
+          </div>
+          <div class="pill" style="margin-top:8px;">↻ ${v.tourner}</div>
+        </div>
+
+        <div class="block">
+          <h4>Assaisonnements</h4>
+          <div class="season-lvl"><b>Simple</b><p>${v.season.s}</p></div>
+          <div class="season-lvl"><b>Relevé</b><p>${v.season.r}</p></div>
+          <div class="season-lvl"><b>Méditerranéen / épicé</b><p>${v.season.m}</p></div>
+        </div>
+
+        ${sauceHTML}
+
+        <div class="block">
+          <h4>Associations</h4>
+          <div class="pillrow">${v.pair.map(p=>`<div class="pill">${p}</div>`).join('')}</div>
+        </div>
+
+        <div class="block">
+          <h4>Idée de plat</h4>
+          <div class="dishcard">
+            <h5>${v.dish.name}</h5>
+            <div class="pillrow" style="margin:6px 0;">${v.dish.ing.map(i=>`<div class="pill">${i}</div>`).join('')}</div>
+            <ol class="steps">${v.dish.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+            <div class="pill" style="margin-top:8px;">⏱ Total : ${v.dish.time}</div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h4>Erreurs à éviter</h4>
+          <ul class="mistakes">${v.mistakes.map(m=>`<li>${m}</li>`).join('')}</ul>
+        </div>
+
+        <div class="block">
+          <h4>Nutrition (pour 100 g)</h4>
+          <div class="nutri">
+            <span><b>${v.nutr.kcal}</b> kcal</span>
+            <span><b>${v.nutr.fibres}</b> fibres</span>
+            <span>${v.nutr.micro}</span>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn-primary" data-cook="${v.id}">🍳 Mode cuisine</button>
+          <button class="btn-ghost" data-copy="${v.id}">Copier</button>
+          <button class="btn-ghost" data-print="${v.id}">Imprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAll(){
+  const grid = document.getElementById('grid');
+  const gridF = document.getElementById('gridFeculents');
+  const visible = VEGGIES.filter(matches);
+  const visibleF = FECULENTS.filter(matches);
+
+  grid.innerHTML = visible.map(cardHTML).join('');
+  gridF.innerHTML = visibleF.map(cardHTML).join('');
+
+  document.getElementById('emptyState').style.display = (visible.length===0 && visibleF.length===0) ? 'block' : 'none';
+  document.getElementById('labelLegumes').style.display = visible.length ? 'block':'none';
+  document.getElementById('labelFeculents').style.display = visibleF.length ? 'block':'none';
+
+  bindCardEvents();
+}
+
+function findVeg(id){ return VEGGIES.find(v=>v.id===id) || FECULENTS.find(v=>v.id===id); }
+
+function bindCardEvents(){
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click', (e)=>{
+      if(e.target.closest('[data-fav]') || e.target.closest('[data-cook]') || e.target.closest('[data-copy]') || e.target.closest('[data-print]')) return;
+      const id = card.dataset.id;
+      if(openCards.has(id)) openCards.delete(id); else openCards.add(id);
+      renderAll();
+    });
+  });
+  document.querySelectorAll('[data-fav]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const id = btn.dataset.fav;
+      if(favorites.includes(id)) favorites = favorites.filter(f=>f!==id);
+      else favorites.push(id);
+      localStorage.setItem('veg_favs', JSON.stringify(favorites));
+      renderAll();
+    });
+  });
+  document.querySelectorAll('[data-cook]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{ e.stopPropagation(); openCookMode(btn.dataset.cook); });
+  });
+  document.querySelectorAll('[data-copy]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{ e.stopPropagation(); copyRecipe(btn.dataset.copy); });
+  });
+  document.querySelectorAll('[data-print]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{ e.stopPropagation(); const id=btn.dataset.print; openCards=new Set([id]); renderAll(); setTimeout(()=>window.print(), 150); });
+  });
+}
+
+/* ============================================================
+   MODE CUISINE
+   ============================================================ */
+let cookSteps=[]; let cookIdx=0;
+function openCookMode(id){
+  const v = findVeg(id);
+  cookSteps = v.method.steps;
+  cookIdx = 0;
+  document.getElementById('cookTitle').textContent = v.n+' — '+v.method.name;
+  document.getElementById('cookOverlay').classList.add('show');
+  renderCookStep();
+}
+function renderCookStep(){
+  document.getElementById('cookNum').textContent = 'Étape '+(cookIdx+1)+' / '+cookSteps.length;
+  document.getElementById('cookText').textContent = cookSteps[cookIdx];
+  document.getElementById('cookPrev').style.visibility = cookIdx===0 ? 'hidden':'visible';
+  document.getElementById('cookNext').textContent = (cookIdx===cookSteps.length-1) ? '✓ Terminé' : 'Suivant →';
+}
+document.getElementById('cookNext').onclick = ()=>{
+  if(cookIdx < cookSteps.length-1){ cookIdx++; renderCookStep(); }
+  else{ document.getElementById('cookOverlay').classList.remove('show'); }
+};
+document.getElementById('cookPrev').onclick = ()=>{ if(cookIdx>0){ cookIdx--; renderCookStep(); } };
+document.getElementById('cookClose').onclick = ()=> document.getElementById('cookOverlay').classList.remove('show');
+
+/* ============================================================
+   COPIER LA RECETTE
+   ============================================================ */
+function copyRecipe(id){
+  const v = findVeg(id);
+  const txt = `${v.n}\n\nPréparation : ${v.prep} min — Cuisson : ${v.cook} min — ${v.method.name}\n\nÉtapes :\n${v.method.steps.map((s,i)=>(i+1)+'. '+s).join('\n')}\n\nAssaisonnement simple : ${v.season.s}\nSauce : ${v.sauces[0]||''}\n\nIdée de plat : ${v.dish.name}\n${v.dish.ing.join(', ')}\n${v.dish.steps.map((s,i)=>(i+1)+'. '+s).join('\n')}`;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(()=>showToast('Recette copiée')).catch(()=>fallbackCopy(txt));
+  } else fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('Recette copiée'); }catch(e){}
+  document.body.removeChild(ta);
+}
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ============================================================
+   THÈME / FAVORIS / RECHERCHE / OUTILS
+   ============================================================ */
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t==='dark' ? '☀' : '☾';
+  localStorage.setItem('veg_theme', t);
+}
+applyTheme(localStorage.getItem('veg_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'));
+themeBtn.onclick = ()=> applyTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light':'dark');
+
+const favToggleBtn = document.getElementById('favToggle');
+favToggleBtn.onclick = ()=>{
+  showFavOnly = !showFavOnly;
+  favToggleBtn.classList.toggle('active', showFavOnly);
+  favToggleBtn.textContent = showFavOnly ? '♥' : '♡';
+  renderAll();
+};
+
+document.getElementById('search').addEventListener('input', (e)=>{ searchTerm = e.target.value; renderAll(); });
+
+document.getElementById('openAll').onclick = ()=>{
+  VEGGIES.filter(matches).forEach(v=>openCards.add(v.id));
+  FECULENTS.filter(matches).forEach(v=>openCards.add(v.id));
+  renderAll();
+};
+document.getElementById('closeAll').onclick = ()=>{ openCards.clear(); renderAll(); };
+
+const totopBtn = document.getElementById('totop');
+window.addEventListener('scroll', ()=>{ totopBtn.classList.toggle('show', window.scrollY>400); });
+totopBtn.onclick = ()=> window.scrollTo({top:0, behavior:'smooth'});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderAll();
+</script>
+</body>
+</html>
